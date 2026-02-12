@@ -1,0 +1,26 @@
+# Python - Arquivos temporários e de cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.env
+venv/
+.venv/
+env/
+
+# Editor - Configurações do VS Code
+.vscode/
+.idea/
+
+# Docker - Arquivos locais ou de override
+docker-compose.override.yml
+
+# Banco de Dados - Dados locais (para não subir seu banco pro GitHub)
+postgres_data/
+*.db
+*.sqlite3
+
+# Logs e Arquivos de Sistema
+*.log
+.DS_Store
+Thumbs.db
