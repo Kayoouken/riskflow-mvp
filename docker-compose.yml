@@ -18,6 +18,8 @@ services:
   worker:
     build: .
     command: python -m app.worker
+    environment:
+      - PYTHONUNBUFFERED=1 
     depends_on:
       - db
       - redis

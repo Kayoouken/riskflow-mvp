@@ -1,5 +1,6 @@
 import joblib
-import osimport numpy as np
+import os
+import numpy as np
 from sklearn.ensemble import IsolationForest
 
 class FraudDetector:
@@ -11,7 +12,7 @@ class FraudDetector:
     def treinar_inicial(self):
         #Dados pra inicializar o modelo
         #(1) normal (-1) fraude
-        X = [[10.0], [20.0], [15.0], [10.0]. [50000.0]]
+        X = [[10.0], [20.0], [15.0], [10.0], [50000.0]]
 
         self.clf = IsolationForest(random_state=42)
         self.clf.fit(X)
@@ -21,7 +22,7 @@ class FraudDetector:
         joblib.dump(self.clf, self.model_path)
         print(f"Modelo treinado e salvo com sucesso")
 
-    def carregar_modelos(self):
+    def carregar_modelo(self):
         if os.path.exists(self.model_path):
             self.clf = joblib.load(self.model_path)
         else:

@@ -21,7 +21,7 @@ def processar():
 
         if dados_json:
             dados = json.loads(dados_json)
-            print(f"Processando transacao do cliente {dados['cliente_ide']}")
+            print(f"Processando transacao do cliente {dados['cliente_id']}")
 
             #passando pro modelo de ML
             is_fraud = detector.predict(dados['valor'])

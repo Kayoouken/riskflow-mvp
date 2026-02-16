@@ -1,11 +1,10 @@
-from sqlachemy import create_engine
-from sqlachemy.ext.declarative import declarative_base
-from sqalachemy.orm import sessionmaker
+from sqlalchemy import create_engine
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import sessionmaker
 import os
-
 ## Pegando a url de conexao das variaveis de ambiente
 # Se não tiver usa essa padrao msm
-DATABASE_URL = os.getnv("DATABASE_URL", "postgresql://adminsegredo@db/riskflow_db")
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://admin:segredo@db/riskflow_db")
 
 ##Criando a engine que gerencia a conexao
 engine = create_engine(DATABASE_URL)
