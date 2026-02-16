@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  # API principal q recebe as requisicoes
+  web:
+    build: .
+    command: uvicorn app.api:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - redis
+    # mapeando volume pra atualizar codigo sem reiniciar container
+    volumes:
+      - .:/code
+
+  # Worker que processa a fila em background
+  worker:
+    build: .
+    command: python -m app.worker
+    depends_on:
+      - db
+      - redis
+    volumes:
+      - .:/code
+
+  # Banco de dados postgre
+  db:
+    image: postgres:13
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=segredo
+      - POSTGRES_DB=riskflow_db
+    ports:
+      - "5432:5432"
+
+  # fila de mensageria
+  redis:
+    image: redis:6.2-alpine
